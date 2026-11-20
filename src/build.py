@@ -150,7 +150,7 @@ def mockup_block(T, cls="sec"):
     if "mk_title" not in u:
         return ""
     pts = "".join(f"<li>{escape(x)}</li>" for x in u["mk_points"])
-    return f"""<section class="{cls}" id="mockup"><div class="wrap mk">
+    return f"""<section class="{cls}" id="mockup"><div class="wrap mkup">
 <div><h2>{escape(u['mk_title'])}</h2><p class="lead">{escape(u['mk_text'])}</p><ul class="checks">{pts}</ul>
 <a class="btn btn-solid" href="{mk_mail(T)}" data-lead="mockup">{escape(u['mk_cta'])}</a></div>
 <div class="mk-media" aria-hidden="true"><div class="win-bar"><i></i><i></i><i></i><span>{escape(u['mk_host'])}</span></div>

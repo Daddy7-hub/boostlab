@@ -240,9 +240,9 @@ section{position:relative}
 .partner-media .win{position:static}
 
 /* free design mockup offer */
-.mk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
-.mk .lead{margin:16px 0 22px}
-.mk .checks{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:26px}
+.mkup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.mkup .lead{margin:16px 0 22px}
+.mkup .checks{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:26px}
 .mk-media{border-radius:var(--r-img);overflow:hidden;border:1px solid var(--line);background:var(--paper);box-shadow:0 18px 50px rgba(19,33,46,.10)}
 .wire{aspect-ratio:16/10.5;padding:clamp(16px,3vw,28px);display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:auto 1fr auto;gap:clamp(10px,2vw,18px);background:linear-gradient(var(--paper),var(--paper)) padding-box}
 .wire i{display:block;border-radius:6px;background:var(--fog)}
@@ -293,7 +293,7 @@ section{position:relative}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:860px){
-  .hero-grid,.phero .wrap,.split,.incl2,.incl,.case-row,.partner,.mk,.sec-head{grid-template-columns:minmax(0,1fr)}
+  .hero-grid,.phero .wrap,.split,.incl2,.incl,.case-row,.partner,.mkup,.sec-head{grid-template-columns:minmax(0,1fr)}
   .hero-img{order:-1;aspect-ratio:16/11}
   .phero-img{order:-1;aspect-ratio:16/10}
   .case-row:nth-child(even) .case-media{order:0}
