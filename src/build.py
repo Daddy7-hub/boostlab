@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 DIST = ROOT / "dist"
 SITE = "https://boostlab.lt"
-LANGS = ["en", "et", "ru", "lt"]
+LANGS = ["en", "et", "lv", "lt", "ru"]
 PHONE, PHONE_H, EMAIL = "+37256825854", "+372 568 25854", "info@boostlab.lt"
 GA = ["G-5F8H438EKX", "AW-18015999232", "GT-TQDGLZ8J"]
 PIXEL = "137665235020353"
@@ -33,7 +33,7 @@ CDN = {
 def load(lang):
     """content/<lang>.py defines T; content/<lang>_pages.py (optional) extends it."""
     ns = {}
-    for name in (f"{lang}.py", f"{lang}_pages.py", f"{lang}_extra.py", f"{lang}_seo.py", f"{lang}_blog2.py", f"{lang}_blog3.py", f"{lang}_security.py"):
+    for name in (f"{lang}.py", f"{lang}_pages.py", f"{lang}_extra.py", f"{lang}_seo.py", f"{lang}_blog2.py", f"{lang}_blog3.py", f"{lang}_security.py", f"{lang}_keywords.py"):
         f = SRC / "content" / name
         if f.exists():
             exec(compile(f.read_text(encoding="utf-8"), str(f), "exec"), ns)
@@ -215,7 +215,7 @@ def org_schema(T):
         "email": EMAIL, "telephone": PHONE, "priceRange": "€€",
         "address": {"@type": "PostalAddress", "streetAddress": "Ehitajate tee 15-20", "postalCode": "12612", "addressLocality": "Tallinn", "addressCountry": "EE"},
         "areaServed": ["EE", "LT", "LV", "FI", "EU", "Worldwide"],
-        "knowsLanguage": ["en", "et", "ru", "lt"],
+        "knowsLanguage": LANGS,
         "sameAs": ["https://balticleads.ee/"],
     }
 
