@@ -24,6 +24,3 @@ T["ui"].update({'mk_title': 'Nemokamas jūsų svetainės ar platformos dizaino m
 
 # captions of the project screens (screenshots are always English)
 T["case_screens"] = {'rentme': ['Transporto katalogas su filtrais', 'Skelbimo puslapis su datomis ir kaina', 'Išmanioji paieška: aprašykite kelionę žodžiais'], 'balticleads': ['Tikslus skaičius ir kaina prieš mokant', 'Kliento įsigytos duomenų bazės', 'El. laiškų kampanija ir jos būsena'], 'all': 'Visi ekranai'}
-
-# contact form
-T["ui"].update({'f_title': 'Siųsti užklausą', 'f_name': 'Jūsų vardas', 'f_contact': 'El. paštas arba telefonas', 'f_msg': 'Ko jums reikia?', 'f_ph': 'Svetainės, el. parduotuvės, CRM, programėlės... Galite pridėti dabartinės svetainės nuorodą.', 'f_send': 'Siųsti užklausą', 'f_busy': 'Siunčiama...', 'f_ok': 'Ačiū, užklausa išsiųsta. Atsakysime per 24 valandas.', 'f_err': 'Užklausos išsiųsti nepavyko. Rašykite info@boostlab.lt arba skambinkite +372 568 25854.', 'f_bad': 'Įveskite el. pašto adresą arba telefono numerį.', 'f_note': 'Jūsų duomenis naudojame tik atsakymui.'})

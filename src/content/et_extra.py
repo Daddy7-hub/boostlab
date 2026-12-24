@@ -24,6 +24,3 @@ T["ui"].update({'mk_title': 'Tasuta disainikavand teie veebilehele või platvorm
 
 # captions of the project screens (screenshots are always English)
 T["case_screens"] = {'rentme': ['Sõidukite kataloog filtritega', 'Kuulutuse leht kuupäevade ja hinnaga', 'Nutikas otsing: kirjelda reisi oma sõnadega'], 'balticleads': ['Täpne arv ja hind enne maksmist', 'Kliendi ostetud andmebaasid', 'E-kirja kampaania ja selle staatus'], 'all': 'Kõik vaated'}
-
-# contact form
-T["ui"].update({'f_title': 'Saada päring', 'f_name': 'Nimi', 'f_contact': 'E-post või telefon', 'f_msg': 'Mida on vaja teha?', 'f_ph': 'Koduleht, e-pood, CRM, rakendus... Abiks on ka link praegusele lehele.', 'f_send': 'Saada päring', 'f_busy': 'Saadan...', 'f_ok': 'Aitäh, päring on saadetud. Vastame 24 tunni jooksul.', 'f_err': 'Päringut ei õnnestunud saata. Palun kirjuta info@boostlab.lt või helista +372 568 25854.', 'f_bad': 'Sisesta e-posti aadress või telefoninumber.', 'f_note': 'Kasutame andmeid ainult sulle vastamiseks.'})
