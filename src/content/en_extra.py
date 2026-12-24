@@ -21,3 +21,6 @@ T["ui"].update({"read_more": "Read more about our approach:", "all_posts": "All 
 
 # free design mockup offer
 T["ui"].update({'mk_title': 'Free design mockup of your site or platform', 'mk_text': 'Send us a short brief or a link to your current site. We design the main screen of your new website, store or platform, so you see the result before you pay anything.', 'mk_points': ['No obligation, no prepayment', 'A real design for your brand, not a template', 'Comes with a fixed quote for the whole project'], 'mk_cta': 'Get a free mockup', 'mk_note': 'Free design mockup before you decide.', 'mk_subject': 'Free design mockup', 'mk_host': 'your-site.com'})
+
+# captions of the project screens (screenshots are always English)
+T["case_screens"] = {'rentme': ['Vehicle catalogue with filters', 'Listing page with dates and price', 'Smart search: describe the trip in words'], 'balticleads': ['Exact count and price before payment', 'Databases the client has bought', 'E-mail campaign and its status'], 'all': 'All screens'}

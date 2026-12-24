@@ -83,16 +83,16 @@ T = {
 }
 
 T["cases"] = [
-    {"id": "balticleads", "name": "BalticLeads", "url": "https://balticleads.ee/", "img": "case-balticleads.webp",
+    {"id": "balticleads", "name": "BalticLeads", "url": "https://balticleads.ee/",
      "tags": ["SaaS", "AI search", "B2B"],
      "text": "B2B lead platform with 1.4M companies from Estonia, Latvia, Lithuania and Finland. AI search, purchasable databases, email campaigns with moderation, Stripe billing and an admin console."},
-    {"id": "after", "name": "AFTER", "url": "https://after.ee/", "img": "case-after.webp", "mock": "tickets",
+    {"id": "after", "name": "AFTER", "url": "https://after.ee/",
      "tags": ["Ticketing", "Payments", "CRM"],
      "text": "Event platform for after.ee: online ticket sales with Estonian bank payments, QR check-in at the door, VIP table booking, referral links and a guest CRM."},
-    {"id": "rentme", "name": "RentMe", "url": "https://rentme.rent/", "img": "case-rentme.webp", "mock": "rent",
+    {"id": "rentme", "name": "RentMe", "url": "https://rentme.rent/",
      "tags": ["Marketplace", "Booking", "International"],
      "text": "International rental marketplace rentme.rent: transport, places to stay and things from verified hosts. Online booking with 10% prepayment, free listings, reviews and support in three languages."},
-    {"id": "crm", "name": "Custom CRM", "url": "", "img": "", "mock": "crm",
+    {"id": "crm", "name": "Custom CRM", "url": "",
      "tags": ["CRM", "Automation", "Integrations"],
      "text": "CRM systems tailored to the business: lead capture from the website and ads, pipeline, bookings, invoices, email and SMS reminders, roles and reports."},
 ]

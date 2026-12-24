@@ -21,3 +21,6 @@ T["ui"].update({"read_more": "Skaitykite apie mūsų darbą:", "all_posts": "Vis
 
 # free design mockup offer
 T["ui"].update({'mk_title': 'Nemokamas jūsų svetainės ar platformos dizaino maketas', 'mk_text': 'Atsiųskite trumpą aprašymą arba nuorodą į dabartinę svetainę. Sukursime pagrindinį jūsų naujos svetainės, el. parduotuvės ar platformos ekraną, kad rezultatą pamatytumėte prieš mokėdami.', 'mk_points': ['Be įsipareigojimų ir išankstinio mokėjimo', 'Tikras dizainas jūsų prekės ženklui, ne šablonas', 'Kartu su fiksuota viso projekto kaina'], 'mk_cta': 'Gauti nemokamą maketą', 'mk_note': 'Nemokamas dizaino maketas prieš priimant sprendimą.', 'mk_subject': 'Nemokamas dizaino maketas', 'mk_host': 'jusu-svetaine.lt'})
+
+# captions of the project screens (screenshots are always English)
+T["case_screens"] = {'rentme': ['Transporto katalogas su filtrais', 'Skelbimo puslapis su datomis ir kaina', 'Išmanioji paieška: aprašykite kelionę žodžiais'], 'balticleads': ['Tikslus skaičius ir kaina prieš mokant', 'Kliento įsigytos duomenų bazės', 'El. laiškų kampanija ir jos būsena'], 'all': 'Visi ekranai'}

@@ -21,3 +21,6 @@ T["ui"].update({"read_more": "Loe meie lähenemisest:", "all_posts": "Kõik arti
 
 # free design mockup offer
 T["ui"].update({'mk_title': 'Tasuta disainikavand teie veebilehele või platvormile', 'mk_text': 'Saatke lühike kirjeldus või link praegusele lehele. Kujundame teie uue veebilehe, e-poe või platvormi põhivaate, et näeksite tulemust enne, kui midagi maksate.', 'mk_points': ['Ilma kohustuste ja ettemakseta', 'Päris disain teie brändile, mitte mall', 'Koos fikseeritud hinnapakkumisega kogu projektile'], 'mk_cta': 'Küsi tasuta kavandit', 'mk_note': 'Tasuta disainikavand enne otsust.', 'mk_subject': 'Tasuta disainikavand', 'mk_host': 'teie-leht.ee'})
+
+# captions of the project screens (screenshots are always English)
+T["case_screens"] = {'rentme': ['Sõidukite kataloog filtritega', 'Kuulutuse leht kuupäevade ja hinnaga', 'Nutikas otsing: kirjelda reisi oma sõnadega'], 'balticleads': ['Täpne arv ja hind enne maksmist', 'Kliendi ostetud andmebaasid', 'E-kirja kampaania ja selle staatus'], 'all': 'Kõik vaated'}

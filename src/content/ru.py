@@ -83,16 +83,16 @@ T = {
 }
 
 T["cases"] = [
-    {"id": "balticleads", "name": "BalticLeads", "url": "https://balticleads.ee/", "img": "case-balticleads.webp",
+    {"id": "balticleads", "name": "BalticLeads", "url": "https://balticleads.ee/",
      "tags": ["SaaS", "AI-поиск", "B2B"],
      "text": "B2B-платформа лидов с 1.4M компаний из Эстонии, Латвии, Литвы и Финляндии. AI-поиск, покупка баз, email-рассылки с модерацией, оплата через Stripe и админ-консоль."},
-    {"id": "after", "name": "AFTER", "url": "https://after.ee/", "img": "", "mock": "tickets",
+    {"id": "after", "name": "AFTER", "url": "https://after.ee/",
      "tags": ["Билеты", "Платежи", "CRM"],
      "text": "Платформа мероприятий для after.ee: онлайн-продажа билетов с оплатой через эстонские банки, QR-контроль на входе, бронирование VIP-столов, реферальные ссылки и CRM гостей."},
-    {"id": "rentme", "name": "RentMe", "url": "https://rentme.rent/", "img": "", "mock": "rent",
+    {"id": "rentme", "name": "RentMe", "url": "https://rentme.rent/",
      "tags": ["Маркетплейс", "Бронирование", "Международный"],
      "text": "Международный маркетплейс аренды rentme.rent: транспорт, жильё и вещи от проверенных владельцев. Онлайн-бронь с предоплатой 10%, бесплатные объявления, отзывы и поддержка на трёх языках."},
-    {"id": "crm", "name": "CRM на заказ", "url": "", "img": "", "mock": "crm",
+    {"id": "crm", "name": "CRM на заказ", "url": "",
      "tags": ["CRM", "Автоматизация", "Интеграции"],
      "text": "CRM-системы под конкретный бизнес: сбор заявок с сайта и рекламы, воронка продаж, бронирования, счета, email- и SMS-напоминания, роли и отчёты."},
 ]

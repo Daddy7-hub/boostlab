@@ -83,16 +83,16 @@ T = {
 }
 
 T["cases"] = [
-    {"id": "balticleads", "name": "BalticLeads", "url": "https://balticleads.ee/", "img": "case-balticleads.webp",
+    {"id": "balticleads", "name": "BalticLeads", "url": "https://balticleads.ee/",
      "tags": ["SaaS", "DI paieška", "B2B"],
      "text": "B2B klientų paieškos platforma su 1.4M įmonių iš Estijos, Latvijos, Lietuvos ir Suomijos. DI paieška, perkamos duomenų bazės, el. pašto kampanijos su moderavimu, Stripe atsiskaitymai ir administravimo konsolė."},
-    {"id": "after", "name": "AFTER", "url": "https://after.ee/", "img": "", "mock": "tickets",
+    {"id": "after", "name": "AFTER", "url": "https://after.ee/",
      "tags": ["Bilietai", "Mokėjimai", "CRM"],
      "text": "Renginių platforma after.ee: bilietų pardavimas internetu su Estijos bankų mokėjimais, QR registracija prie įėjimo, VIP staliukų rezervacija, rekomendacijų nuorodos ir svečių CRM."},
-    {"id": "rentme", "name": "RentMe", "url": "https://rentme.rent/", "img": "", "mock": "rent",
+    {"id": "rentme", "name": "RentMe", "url": "https://rentme.rent/",
      "tags": ["Prekyvietė", "Rezervacijos", "Tarptautinis"],
      "text": "Tarptautinė nuomos prekyvietė rentme.rent: transportas, būstas ir daiktai iš patikrintų savininkų. Rezervacija internetu su 10% avansu, nemokami skelbimai, atsiliepimai ir pagalba trimis kalbomis."},
-    {"id": "crm", "name": "Individuali CRM", "url": "", "img": "", "mock": "crm",
+    {"id": "crm", "name": "Individuali CRM", "url": "",
      "tags": ["CRM", "Automatizavimas", "Integracijos"],
      "text": "Verslui pritaikytos CRM sistemos: užklausų surinkimas iš svetainės ir reklamos, pardavimų etapai, rezervacijos, sąskaitos, el. pašto ir SMS priminimai, rolės ir ataskaitos."},
 ]

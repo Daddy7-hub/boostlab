@@ -83,16 +83,16 @@ T = {
 }
 
 T["cases"] = [
-    {"id": "balticleads", "name": "BalticLeads", "url": "https://balticleads.ee/", "img": "case-balticleads.webp",
+    {"id": "balticleads", "name": "BalticLeads", "url": "https://balticleads.ee/",
      "tags": ["SaaS", "AI-otsing", "B2B"],
      "text": "B2B-päringute platvorm 1,4 miljoni ettevõttega Eestist, Lätist, Leedust ja Soomest. AI-otsing, ostetavad andmebaasid, modereeritud e-posti kampaaniad, Stripe'i arveldus ja halduskonsool."},
-    {"id": "after", "name": "AFTER", "url": "https://after.ee/", "img": "", "mock": "tickets",
+    {"id": "after", "name": "AFTER", "url": "https://after.ee/",
      "tags": ["Piletimüük", "Maksed", "CRM"],
      "text": "Ürituste platvorm after.ee jaoks: piletite veebimüük Eesti pangamaksetega, QR-kontroll uksel, VIP-laudade broneerimine, soovituslingid ja külaliste CRM."},
-    {"id": "rentme", "name": "RentMe", "url": "https://rentme.rent/", "img": "", "mock": "rent",
+    {"id": "rentme", "name": "RentMe", "url": "https://rentme.rent/",
      "tags": ["Turuplats", "Broneerimine", "Rahvusvaheline"],
      "text": "Rahvusvaheline renditurg rentme.rent: transport, majutus ja asjad kontrollitud omanikelt. Veebibroneering 10% ettemaksuga, tasuta kuulutused, arvustused ja tugi kolmes keeles."},
-    {"id": "crm", "name": "Kohandatud CRM", "url": "", "img": "", "mock": "crm",
+    {"id": "crm", "name": "Kohandatud CRM", "url": "",
      "tags": ["CRM", "Automatiseerimine", "Liidestused"],
      "text": "Ärile kohandatud CRM-süsteemid: päringute kogumine kodulehelt ja reklaamidest, müügitoru, broneeringud, arved, e-posti ja SMS-meeldetuletused, rollid ja aruanded."},
 ]

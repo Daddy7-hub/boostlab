@@ -250,23 +250,38 @@ def pick_cases(T, ids):
     return [by_id[i] for i in ids]
 
 
-def case_cards(T, cases):
-    """Vertical case rows: screenshot in a browser frame + what we built."""
+# project screens (English UI): desktop, phone, inner screens
+CASE_SHOTS = {
+    "rentme": ("shot-rentme.webp", "shot-rentme-m.webp", ["shot-rentme-cars.webp", "shot-rentme-item.webp", "shot-rentme-smart.webp"]),
+    "balticleads": ("shot-balticleads.webp", "shot-balticleads-m.webp", ["shot-balticleads-price.webp", "shot-balticleads-bases.webp", "shot-balticleads-mail.webp"]),
+    "after": ("shot-after.webp", "shot-after-m.webp", []),
+}
+
+
+def shot(name, alt):
+    w, h = img_size(name)
+    return f'<img src="/assets/img/{name}" alt="{escape(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+
+
+def case_cards(T, cases, full=False):
+    """One stage per project: browser window + phone, then what we built; full adds the inner screens."""
     out = []
-    pts = T.get("case_points", {})
-    for i, c in enumerate(cases):
-        if c.get("img"):
-            w, h = img_size(c["img"])
-            media = f'<img src="/assets/img/{c["img"]}" alt="{escape(c["name"])} - {escape(c["tags"][0])}" loading="lazy" decoding="async" width="{w}" height="{h}">'
-        else:
-            media = mock(c["mock"])
-        link = (f'<a class="btn btn-line" href="{c["url"]}" target="_blank" rel="noopener">{escape(T["ui"]["visit"])}</a>'
-                if c.get("url") else "")
+    caps = T["case_screens"]
+    for c in cases:
+        desk, phone, inner = CASE_SHOTS[c["id"]]
+        alt = f'{c["name"]} - {c["tags"][0]}'
+        host = c["url"].replace("https://", "").rstrip("/")
         tags = "".join(f'<span class="tag">{escape(t)}</span>' for t in c["tags"])
-        host = c["url"].replace("https://", "").rstrip("/") if c.get("url") else c["id"] + ".app"
-        li = "".join(f"<li>{escape(x)}</li>" for x in pts.get(c["id"], []))
-        out.append(f"""<article class="case-row"><div class="case-media"><div class="win"><div class="win-bar"><i></i><i></i><i></i><span>{escape(host)}</span></div><div class="win-body">{media}</div></div></div>
-<div class="case-info"><h3 class="h-m">{escape(c['name'])}</h3><div class="case-tags">{tags}</div><p>{escape(c['text'])}</p>{f'<ul class="points">{li}</ul>' if li else ''}{link}</div></article>""")
+        li = "".join(f"<li>{escape(x)}</li>" for x in T.get("case_points", {}).get(c["id"], []))
+        more = (f'<a class="case-more" href="{url(T, "portfolio")}#{c["id"]}">{escape(caps["all"])}</a>' if inner and not full else "")
+        screens = "".join(f'<figure><div>{shot(n, c["name"] + ": " + t)}</div><figcaption>{escape(t)}</figcaption></figure>'
+                          for n, t in zip(inner, caps.get(c["id"], []))) if full else ""
+        out.append(f"""<article class="case" id="{c['id']}"><div class="stage stage-{c['id']}">
+<div class="stage-win"><div class="win-bar"><i></i><i></i><i></i><span>{escape(host)}</span></div>{shot(desk, alt)}</div>
+<div class="stage-ph">{shot(phone, alt + ", mobile")}</div></div>
+<div class="case-txt"><div><h3 class="h-m">{escape(c['name'])}</h3><div class="case-tags">{tags}</div><p>{escape(c['text'])}</p></div>
+<div><ul class="points">{li}</ul><div class="case-act"><a class="btn btn-line" href="{c['url']}" target="_blank" rel="noopener">{escape(T["ui"]["visit"])}</a>{more}</div></div></div>
+{f'<div class="screens">{screens}</div>' if screens else ''}</article>""")
     return f'<div class="cases-list">{"".join(out)}</div>'
 
 
@@ -443,7 +458,7 @@ def partner_html(P):
         return ""
     pts = "".join(f"<li>{escape(x)}</li>" for x in b["points"])
     return f"""<section class="sec line-top"><div class="wrap partner">
-<div class="partner-media"><div class="win"><div class="win-bar"><i></i><i></i><i></i><span>balticleads.ee</span></div><div class="win-body"><img src="/assets/img/case-balticleads.webp" alt="BalticLeads" loading="lazy" width="{img_size('case-balticleads.webp')[0]}" height="{img_size('case-balticleads.webp')[1]}"></div></div></div>
+<div class="partner-media"><div class="win"><div class="win-bar"><i></i><i></i><i></i><span>balticleads.ee</span></div><div class="win-body">{shot("shot-balticleads.webp", "BalticLeads")}</div></div></div>
 <div class="case-info"><h2>{b['title']}</h2><p>{escape(b['text'])}</p><ul class="points">{pts}</ul>
 <a class="btn btn-solid" href="https://balticleads.ee/" target="_blank" rel="noopener">{escape(b['cta'])}</a></div></div></section>"""
 
@@ -501,7 +516,7 @@ def page_service(key):
 def page_portfolio(T, ALL):
     P = T["portfolio"]
     body = f"""{phero(T, P, ctas=False, key="portfolio")}
-<section class="sec line-top"><div class="wrap">{case_cards(T, pick_cases(T, PORTFOLIO_CASES))}</div></section>
+<section class="sec line-top"><div class="wrap">{case_cards(T, pick_cases(T, PORTFOLIO_CASES), full=True)}</div></section>
 <section class="sec line-top"><div class="wrap incl"><div><h2 class="h-l">{P['more_title']}</h2></div><p class="lead">{escape(P['more'])}</p></div></section>
 {posts_related(T, ["how-we-work", "booking-system", "b2b-email-campaign"])}"""
     items = [{"@type": "CreativeWork", "name": c["name"], "description": c["text"], **({"url": c["url"]} if c.get("url") else {})} for c in pick_cases(T, PORTFOLIO_CASES)]
