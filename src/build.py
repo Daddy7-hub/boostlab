@@ -20,7 +20,7 @@ PHONE, PHONE_H, EMAIL = "+37256825854", "+372 568 25854", "info@boostlab.lt"
 GA = ["G-5F8H438EKX", "AW-18015999232", "GT-TQDGLZ8J"]
 PIXEL = "137665235020353"
 # Google Ads conversion actions: paste labels from Ads > Goals > Conversions (format "AW-ID/label")
-ADS_CONV = {"email": "", "phone": "", "mockup": ""}
+ADS_CONV = {"whatsapp": "", "email": "", "phone": "", "mockup": ""}
 V = __import__("hashlib").sha1(b"".join(p.read_bytes() for p in sorted((ROOT / "assets").glob("*/*.*")) if p.suffix in (".css", ".js"))).hexdigest()[:10]
 
 CDN = {
@@ -57,6 +57,12 @@ ARR = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="curre
 ARR_UP = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17L17 7M8 7h9v9"/></svg>'
 LOGO = '<a class="logo" href="{home}" aria-label="BoostLab"><span class="mk" aria-hidden="true">B</span>BoostLab</a>'
 SERVICE_KEYS = ["web", "crm", "platforms", "apps", "security", "ads", "smm", "leadgen"]
+NEW_SERVICE = "security"  # gets the "new" badge in service lists; "" = no badge
+
+
+def new_tag(T, key):
+    return f' <span class="new">{escape(T["ui"]["new"])}</span>' if key == NEW_SERVICE else ""
+
 # our own B2B product, linked from the header as a separate highlighted tab
 BL_TAB = '<a class="bl-tab" href="https://balticleads.ee/" target="_blank" rel="noopener"><i></i>BalticLeads<span aria-hidden="true">↗</span></a>'
 
@@ -81,7 +87,7 @@ def layout(T, ALL, key, body, meta, schema, stage=False):
     menu_html = "".join(
         f'<a href="{url(T, k)}"' + (' aria-current="page"' if k == key or (k == "blog" and key.startswith("post:")) else "") + f">{escape(lbl)}</a>" for k, lbl in menu
     )
-    drawer = "".join(f'<a class="dl" href="{url(T, k)}">{escape(T["nav"][k])}</a>' for k in SERVICE_KEYS if k in T.get("pages", {}))
+    drawer = "".join(f'<a class="dl" href="{url(T, k)}">{escape(T["nav"][k])}{new_tag(T, k)}</a>' for k in SERVICE_KEYS if k in T.get("pages", {}))
     drawer += f'<a class="dl" href="{url(T, "portfolio")}">{escape(u["work"])}</a><a class="dl" href="{url(T, "pricing")}">{escape(u["pricing"])}</a>'
     if "blog" in T:
         drawer += f'<a class="dl" href="{url(T, "blog")}">{escape(T["blog"]["crumb"])}</a>'
@@ -130,6 +136,7 @@ def layout(T, ALL, key, body, meta, schema, stage=False):
 {cta_block({**T, "cta_block": {**T["cta_block"], **meta["cta"]}, "ui": {k: v for k, v in T["ui"].items() if k != "mk_note"}} if meta.get("cta") else T)}
 </main>
 {footer(T)}
+<a class="wa-f" href="{wa(T)}" target="_blank" rel="noopener" aria-label="{escape(u['wa_btn'])}">{WA_ICON}</a>
 <div class="ck" role="dialog" aria-live="polite"><p>{u['ck_text'].format(privacy=url(T, 'privacy'))}</p><div class="ck-b"><button class="no">{escape(u['ck_no'])}</button><button class="ok">{escape(u['ck_ok'])}</button></div></div>
 <script src="/assets/js/site.js?v={V}" defer></script>
 </body>
@@ -137,8 +144,20 @@ def layout(T, ALL, key, body, meta, schema, stage=False):
 """
 
 
+WA_ICON = '<svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm0 18.1c-1.56 0-3.08-.44-4.39-1.27l-.31-.19-3.07.9.92-2.99-.2-.32a8.2 8.2 0 1 1 7.05 3.87Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22a7.4 7.4 0 0 1-1.37-1.7c-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.34-.76-1.83-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.13.16 1.74 2.65 4.21 3.72.59.25 1.05.4 1.4.52.6.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>'
+
+
 def mk_mail(T):
     return f"mailto:{EMAIL}?subject={quote(T['ui']['mk_subject'])}"
+
+
+def wa(T, text="wa_text"):
+    # WhatsApp chat with a ready first message in the page language
+    return f"https://wa.me/{PHONE.lstrip('+')}?text={quote(T['ui'][text])}"
+
+
+def wa_btn(T, label, text="wa_text", extra=""):
+    return f'<a class="btn btn-solid" href="{wa(T, text)}" target="_blank" rel="noopener"{extra}>{WA_ICON}{escape(label)}</a>'
 
 
 MK_KEYS = {"web", "crm", "platforms", "apps", "niche:ecommerce", "niche:clinics", "niche:rental", "niche:restaurants"}
@@ -152,7 +171,7 @@ def mockup_block(T, cls="sec"):
     pts = "".join(f"<li>{escape(x)}</li>" for x in u["mk_points"])
     return f"""<section class="{cls}" id="mockup"><div class="wrap mkup">
 <div><h2>{escape(u['mk_title'])}</h2><p class="lead">{escape(u['mk_text'])}</p><ul class="checks">{pts}</ul>
-<a class="btn btn-solid" href="{mk_mail(T)}" data-lead="mockup">{escape(u['mk_cta'])}</a></div>
+<div class="ctas">{wa_btn(T, u['mk_cta'], 'wa_mockup', ' data-lead="mockup"')}<a class="btn btn-line" href="{mk_mail(T)}" data-lead="mockup">{escape(T['cta_block']['mail'])}</a></div></div>
 <div class="mk-media" aria-hidden="true"><div class="win-bar"><i></i><i></i><i></i><span>{escape(u['mk_host'])}</span></div>
 <div class="wire"><i class="nav"></i><div class="txt"><i></i><i></i><i></i><i></i><i></i></div><i class="ph"></i><div class="row"><i></i><i></i><i></i></div></div></div>
 </div></section>"""
@@ -163,16 +182,16 @@ def cta_block(T):
     title = re.sub(r"<br\s*/?>", " ", c["title"])
     return f"""<section class="cta" id="contact"><div class="wrap split">
 <div><h2>{title}</h2><p class="lead">{escape(c['lead'])}</p>
-<div class="ctas"><a class="btn btn-solid" href="mailto:{EMAIL}?subject=BoostLab%20project">{escape(c['mail'])}</a><a class="btn btn-line" href="tel:{PHONE}">{escape(c['call'])}</a></div>
+<div class="ctas">{wa_btn(T, T['ui']['wa_btn'])}<a class="btn btn-line" href="mailto:{EMAIL}?subject=BoostLab%20project">{escape(c['mail'])}</a></div>
 <div class="contacts"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:{PHONE}">{PHONE_H}</a></div>
-{f'<p class="cta-note"><a href="{mk_mail(T)}" data-lead="mockup">{escape(T["ui"]["mk_note"])}</a></p>' if "mk_note" in T["ui"] else ""}</div>
+{f'<p class="cta-note"><a href="{wa(T, "wa_mockup")}" target="_blank" rel="noopener" data-lead="mockup">{escape(T["ui"]["mk_note"])}</a></p>' if "mk_note" in T["ui"] else ""}</div>
 <figure>{pic("cta")}</figure>
 </div></section>"""
 
 
 def footer(T):
     u = T["ui"]
-    svc = "".join(f'<a href="{url(T, k)}">{escape(T["nav"][k])}</a>' for k in SERVICE_KEYS if k in T.get("pages", {}))
+    svc = "".join(f'<a href="{url(T, k)}">{escape(T["nav"][k])}{new_tag(T, k)}</a>' for k in SERVICE_KEYS if k in T.get("pages", {}))
     ind = "".join(f'<a href="{url(T, "niche:" + k)}">{escape(n["nav"])}</a>' for k, n in T.get("niches", {}).items())
     ind_col = f'<div class="ftr-col"><h4>{escape(u.get("f_industries", ""))}</h4>{ind}</div>' if ind else ""
     blog_a = f'<a href="{url(T, "blog")}">{escape(T["blog"]["crumb"])}</a>' if "blog" in T else ""
@@ -181,7 +200,7 @@ def footer(T):
 <div class="ftr-about">{LOGO.format(home=url(T, "home"))}<p>{escape(u['about'])}</p></div>
 <div class="ftr-col"><h4>{escape(u['f_services'])}</h4>{svc}</div>{ind_col}
 <div class="ftr-col"><h4>{escape(u['f_company'])}</h4><a href="{url(T, 'portfolio')}">{escape(u['work'])}</a><a href="{url(T, 'pricing')}">{escape(u['pricing'])}</a>{blog_a}<a href="#contact">{escape(u['contact'])}</a></div>
-<div class="ftr-col"><h4>{escape(u['f_contact'])}</h4><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:{PHONE}">{PHONE_H}</a><a href="https://balticleads.ee/" rel="noopener">BalticLeads.ee</a></div>
+<div class="ftr-col"><h4>{escape(u['f_contact'])}</h4><a href="{wa(T)}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:{PHONE}">{PHONE_H}</a><a href="https://balticleads.ee/" rel="noopener">BalticLeads.ee</a></div>
 </div>
 <div class="ftr-bot"><span>&copy; {date.today().year} FANARI OÜ (BoostLab), Ehitajate tee 15-20, 12612 Tallinn, Estonia. {escape(u['rights'])}</span>
 <nav><a href="{url(T, 'privacy')}">{escape(u['privacy'])}</a><a href="{url(T, 'terms')}">{escape(u['terms'])}</a></nav></div>
@@ -294,7 +313,7 @@ def page_home(T, ALL):
         P = T.get("pages", {}).get(k, {})
         prices = [price_int(f) for _, _, f in P.get("feats", []) if f]
         price = f'<span class="price"><small>{escape(T["ui"]["from"])}</small>€{min(prices):,}</span>' if prices else '<span></span>'
-        rows.append(f'<li><a href="{url(T, k)}"><span class="ph">{pic(k, "", t)}</span><span><h3>{escape(t)}</h3><p>{escape(d)}</p></span>{price}</a></li>')
+        rows.append(f'<li><a href="{url(T, k)}"><span class="ph">{pic(k, "", t)}</span><span><h3>{escape(t)}{new_tag(T, k)}</h3><p>{escape(d)}</p></span>{price}</a></li>')
     steps = "".join(f"<li><span><b>{escape(t)}</b><p>{escape(d)}</p></span></li>" for t, d in T["process"])
     incl = "".join(f"<li>{escape(x)}</li>" for x in h["incl"])
     ptable = "".join(
@@ -438,7 +457,7 @@ def process_html(T, own=None):
 
 
 def related_html(T, key):
-    links = "".join(f'<a href="{url(T, k)}">{escape(T["nav"][k])}</a>' for k in SERVICE_KEYS if k != key and k in T.get("pages", {}))
+    links = "".join(f'<a href="{url(T, k)}">{escape(T["nav"][k])}{new_tag(T, k)}</a>' for k in SERVICE_KEYS if k != key and k in T.get("pages", {}))
     return f'<section class="sec"><div class="wrap"><h2 class="h-m">{escape(T["ui"]["related"])}</h2><div class="rel">{links}</div></div></section>'
 
 

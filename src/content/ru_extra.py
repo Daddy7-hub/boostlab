@@ -24,3 +24,6 @@ T["ui"].update({'mk_title': 'Бесплатный макет дизайна ва
 
 # captions of the project screens (screenshots are always English)
 T["case_screens"] = {'rentme': ['Каталог транспорта с фильтрами', 'Страница объявления с датами и ценой', 'Умный поиск: опишите поездку словами'], 'balticleads': ['Точное количество и цена до оплаты', 'Купленные клиентом базы', 'Email-рассылка и её статус'], 'all': 'Все экраны'}
+
+# WhatsApp contact, badge of the new service
+T["ui"].update({'new': 'Новое', 'wa_btn': 'Написать в WhatsApp', 'wa_text': 'Здравствуйте! Мне нужен сайт / система. ', 'wa_mockup': 'Здравствуйте! Хочу бесплатный пример дизайна. Мой сайт или бизнес: '})

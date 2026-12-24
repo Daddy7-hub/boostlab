@@ -19,7 +19,7 @@ T = {
     "cta_block": {
         "title": "Sukurkime<br>jūsų <span class=\"acc\">kitą projektą</span>",
         "lead": "Papasakokite, ko reikia. Per 24 valandas gausite nemokamą konsultaciją, preliminarią sąmatą ir pirmąją dizaino kryptį.",
-        "mail": "Parašykite mums", "call": "Skambinti",
+        "mail": "Rašyti el. paštu", "call": "Skambinti",
     },
     "home": {
         "title": "Svetainių kūrimas, CRM sistemos ir platformos | BoostLab",

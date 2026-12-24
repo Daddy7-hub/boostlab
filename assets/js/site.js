@@ -37,12 +37,12 @@
     ck.querySelector('.no').addEventListener('click', function () { setC('no'); ck.classList.remove('show'); });
   }
 
-  d.querySelectorAll('a[href^="mailto:"],a[href^="tel:"]').forEach(function (a) {
+  d.querySelectorAll('a[href^="mailto:"],a[href^="tel:"],a[href^="https://wa.me/"]').forEach(function (a) {
     a.addEventListener('click', function () {
       if (!window.gtag) return;
-      var m = a.getAttribute('data-lead') || (a.href.split(':')[0] === 'tel' ? 'phone' : 'email');
+      var m = a.getAttribute('data-lead') || ({ 'tel:': 'phone', 'mailto:': 'email' }[a.protocol] || 'whatsapp');
       gtag('event', 'generate_lead', { method: m });
-      var ads = window.BL_ADS || {}, lbl = ads[m] || (m === 'mockup' ? ads.email : '');
+      var ads = window.BL_ADS || {}, lbl = ads[m] || (m === 'mockup' ? ads.whatsapp : '');
       if (lbl) gtag('event', 'conversion', { send_to: lbl });
     });
   });

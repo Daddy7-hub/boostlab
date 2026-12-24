@@ -24,3 +24,6 @@ T["ui"].update({'mk_title': 'Tasuta disainikavand teie veebilehele või platvorm
 
 # captions of the project screens (screenshots are always English)
 T["case_screens"] = {'rentme': ['Sõidukite kataloog filtritega', 'Kuulutuse leht kuupäevade ja hinnaga', 'Nutikas otsing: kirjelda reisi oma sõnadega'], 'balticleads': ['Täpne arv ja hind enne maksmist', 'Kliendi ostetud andmebaasid', 'E-kirja kampaania ja selle staatus'], 'all': 'Kõik vaated'}
+
+# WhatsApp contact, badge of the new service
+T["ui"].update({'new': 'Uus', 'wa_btn': 'Kirjuta WhatsAppis', 'wa_text': 'Tere! Vajan kodulehte / süsteemi. ', 'wa_mockup': 'Tere! Soovin tasuta disainikavandit. Minu koduleht või ettevõte: '})

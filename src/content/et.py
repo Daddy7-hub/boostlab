@@ -19,7 +19,7 @@ T = {
     "cta_block": {
         "title": "Ehitame sinu<br>järgmise <span class=\"acc\">projekti</span>",
         "lead": "Kirjelda, mida vajad. 24 tunni jooksul saad tasuta konsultatsiooni, esialgse hinnangu ja esimese disainisuuna.",
-        "mail": "Kirjuta meile", "call": "Helista",
+        "mail": "Saada e-kiri", "call": "Helista",
     },
     "home": {
         "title": "Kodulehe tegemine, CRM ja platvormid Tallinnas | BoostLab",

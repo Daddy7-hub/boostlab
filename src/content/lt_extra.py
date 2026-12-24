@@ -24,3 +24,6 @@ T["ui"].update({'mk_title': 'Nemokamas jūsų svetainės ar platformos dizaino m
 
 # captions of the project screens (screenshots are always English)
 T["case_screens"] = {'rentme': ['Transporto katalogas su filtrais', 'Skelbimo puslapis su datomis ir kaina', 'Išmanioji paieška: aprašykite kelionę žodžiais'], 'balticleads': ['Tikslus skaičius ir kaina prieš mokant', 'Kliento įsigytos duomenų bazės', 'El. laiškų kampanija ir jos būsena'], 'all': 'Visi ekranai'}
+
+# WhatsApp contact, badge of the new service
+T["ui"].update({'new': 'Nauja', 'wa_btn': 'Rašyti per WhatsApp', 'wa_text': 'Sveiki! Man reikia svetainės / sistemos. ', 'wa_mockup': 'Sveiki! Norėčiau nemokamo dizaino maketo. Mano svetainė arba verslas: '})

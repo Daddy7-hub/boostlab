@@ -19,7 +19,7 @@ T = {
     "cta_block": {
         "title": "Let's build<br>yours <span class=\"acc\">next</span>",
         "lead": "Tell us what you need. Within 24 hours you get a free consultation, a rough estimate and a first design direction.",
-        "mail": "Write to us", "call": "Call",
+        "mail": "Send an email", "call": "Call",
     },
     "home": {
         "title": "BoostLab | Website, CRM & Platform Development in Tallinn",
