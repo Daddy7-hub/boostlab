@@ -33,7 +33,7 @@ CDN = {
 def load(lang):
     """content/<lang>.py defines T; content/<lang>_pages.py (optional) extends it."""
     ns = {}
-    for name in (f"{lang}.py", f"{lang}_pages.py", f"{lang}_extra.py", f"{lang}_seo.py", f"{lang}_blog2.py", f"{lang}_blog3.py"):
+    for name in (f"{lang}.py", f"{lang}_pages.py", f"{lang}_extra.py", f"{lang}_seo.py", f"{lang}_blog2.py", f"{lang}_blog3.py", f"{lang}_security.py"):
         f = SRC / "content" / name
         if f.exists():
             exec(compile(f.read_text(encoding="utf-8"), str(f), "exec"), ns)
@@ -56,7 +56,7 @@ def url(T, key, absolute=False):
 ARR = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="arr"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 ARR_UP = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17L17 7M8 7h9v9"/></svg>'
 LOGO = '<a class="logo" href="{home}" aria-label="BoostLab"><span class="mk" aria-hidden="true">B</span>BoostLab</a>'
-SERVICE_KEYS = ["web", "crm", "platforms", "apps", "ads", "smm", "leadgen"]
+SERVICE_KEYS = ["web", "crm", "platforms", "apps", "security", "ads", "smm", "leadgen"]
 # our own B2B product, linked from the header as a separate highlighted tab
 BL_TAB = '<a class="bl-tab" href="https://balticleads.ee/" target="_blank" rel="noopener"><i></i>BalticLeads<span aria-hidden="true">↗</span></a>'
 
@@ -127,7 +127,7 @@ def layout(T, ALL, key, body, meta, schema, stage=False):
 <div class="drawer">{drawer}<a class="btn btn-solid" href="#contact">{escape(u['cta'])}</a><div class="langs">{langs}</div></div>
 <main>
 {body}
-{cta_block(T)}
+{cta_block({**T, "cta_block": {**T["cta_block"], **meta["cta"]}, "ui": {k: v for k, v in T["ui"].items() if k != "mk_note"}} if meta.get("cta") else T)}
 </main>
 {footer(T)}
 <div class="ck" role="dialog" aria-live="polite"><p>{u['ck_text'].format(privacy=url(T, 'privacy'))}</p><div class="ck-b"><button class="no">{escape(u['ck_no'])}</button><button class="ok">{escape(u['ck_ok'])}</button></div></div>
@@ -351,7 +351,7 @@ def crumbs_schema(T, key, label):
 
 # stock photos (CC0, no people/logos) per page key; missing files are simply skipped
 PAGE_IMG = {"hero": "lt-hero.webp", "web": "lt-web.webp", "crm": "lt-crm.webp", "platforms": "lt-platforms.webp",
-            "apps": "lt-apps.webp", "ads": "lt-ads.webp", "smm": "lt-smm.webp", "leadgen": "lt-leadgen.webp",
+            "apps": "lt-apps.webp", "security": "lt-security.webp", "ads": "lt-ads.webp", "smm": "lt-smm.webp", "leadgen": "lt-leadgen.webp",
             "portfolio": "lt-portfolio.webp", "pricing": "lt-pricing.webp", "process": "lt-process.webp", "cta": "lt-contact.webp",
             "ecommerce": "lt-ecommerce.webp", "clinics": "lt-clinics.webp", "rental": "lt-rental.webp", "restaurants": "lt-restaurants.webp",
             "post:website-cost": "lt-post1.webp", "post:custom-crm-vs-saas": "lt-post2.webp", "post:booking-system": "lt-post3.webp",
@@ -399,7 +399,7 @@ def band_html():
 def phero(T, P, ctas=True, key="", reads=()):
     stats = "".join(f'<div class="stat"><b>{escape(a)}</b><span>{escape(b)}</span></div>' for a, b in P.get("stats", []))
     btns = (f'<div class="ctas"><a class="btn btn-solid" href="#contact">{escape(T["home"]["cta1"])}</a>'
-            f'<a class="btn btn-line" href="{url(T, "pricing")}">{escape(T["ui"]["pricing"])}</a></div>') if ctas else ""
+            f'<a class="btn btn-line" href="{"#prices" if P.get("price_table") else url(T, "pricing")}">{escape(T["ui"]["pricing"])}</a></div>') if ctas else ""
     st = f'<div class="pstats">{stats}</div>' if stats else ""
     img = photo(key, "phero-img", eager=True)
     h1 = re.sub(r"<br\s*/?>", " ", P["h1"])
@@ -415,8 +415,8 @@ def phero(T, P, ctas=True, key="", reads=()):
 </div></section>"""
 
 
-def process_html(T):
-    steps = "".join(f'<div class="step"><h3>{escape(t)}</h3><p>{escape(d)}</p></div>' for t, d in T["process"])
+def process_html(T, own=None):
+    steps = "".join(f'<div class="step"><h3>{escape(t)}</h3><p>{escape(d)}</p></div>' for t, d in own or T["process"])
     return f"""<section class="sec sec-fog"><div class="wrap">
 <div class="sec-head"><h2>{escape(T['ui']['process'])}</h2></div>
 <div class="steps">{steps}</div></div></section>"""
@@ -448,6 +448,23 @@ def partner_html(P):
 <a class="btn btn-solid" href="https://balticleads.ee/" target="_blank" rel="noopener">{escape(b['cta'])}</a></div></div></section>"""
 
 
+def price_table_html(T, P):
+    """Optional price list (service, duration, price) and the list of what the client receives."""
+    t, d = P.get("price_table"), P.get("deliver")
+    out = ""
+    if d:
+        pts = "".join(f"<li>{escape(x)}</li>" for x in d["points"])
+        out += f"""<section class="sec sec-fog"><div class="wrap incl2">
+<div><h2>{escape(d['title'])}</h2><p class="lead">{escape(d['lead'])}</p></div>
+<ul class="checks">{pts}</ul></div></section>"""
+    if t:
+        rows = "".join(f'<div class="row"><b>{escape(n)}</b><span>{escape(days)}</span><em>{escape(p)}</em></div>' for n, days, p in t["rows"])
+        out += f"""<section class="sec" id="prices"><div class="wrap">
+<div class="sec-head"><h2>{escape(t['title'])}</h2><p class="lead">{escape(t['note'])}</p></div>
+<div class="ptable">{rows}</div></div></section>"""
+    return out
+
+
 def page_service(key):
     def render(T, ALL):
         if key.startswith("niche:"):
@@ -465,7 +482,8 @@ def page_service(key):
 <div class="cards">{feats}</div></div></section>
 {mockup_block(T, "sec line-top") if key in MK_KEYS else ""}
 {partner_html(P)}
-{process_html(T) if key not in ("ads", "smm", "leadgen") else ""}
+{price_table_html(T, P)}
+{process_html(T, P.get("steps")) if key not in ("ads", "smm", "leadgen") else ""}
 {seo_html(P['seo'])}
 {faq_html(T, P['faq'])}
 {posts_related(T, rel_posts)}

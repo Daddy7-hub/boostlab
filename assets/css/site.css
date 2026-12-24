@@ -129,6 +129,7 @@ section{position:relative}
 .ptable{border-top:1px solid var(--line)}
 .ptable .row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
 .ptable .row b{font-size:19px}
+@media (min-width:861px){#prices .row{grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) 220px}#prices .row em{text-align:right}}
 .ptable .row span{color:var(--muted)}
 .ptable .row em{font-style:normal;font-weight:600;font-size:22px;white-space:nowrap}
 .ptable-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px;color:var(--muted)}
