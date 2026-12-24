@@ -14,3 +14,8 @@ T["pages"]["web"]["seo"] += [
     ('Internetinės svetainės kūrimo kaina', 'Vieno puslapio svetainė kainuoja nuo €700, įmonės svetainė nuo €1,700, elektroninė parduotuvė nuo €3,500, interneto platforma nuo €4,500. Kainą lemia puslapių skaičius, kalbos, dizainas ir integracijos, pavyzdžiui, mokėjimai, rezervacijos ar apskaita. Po trumpo pokalbio gausite fiksuotą kainą, o prieš sprendimą nemokamai parengsime dizaino maketą.'),
     ('Svetainių kūrimas Vilniuje, Kaune ir Klaipėdoje', 'Mūsų studija yra Taline, o su klientais Vilniuje, Kaune, Klaipėdoje, Šiauliuose ir Panevėžyje dirbame nuotoliu: vaizdo skambutis, spustelimas prototipas, WhatsApp ir el. paštas. Terminai ir kaina tokie patys, kad ir kur būtų jūsų įmonė.'),
 ]
+
+# Search Console, December 2026: already shown for "el. parduotuvių kūrimas"
+T["niches"]["ecommerce"].update({"title": "El. parduotuvių kūrimas - kaina nuo €3,500 | BoostLab",
+    "desc": "El. parduotuvių kūrimas Lietuvoje: katalogas, bankų nuorodų ir kortelių mokėjimai, paštomatai, užsakymų valdymas ir SEO. Kaina nuo €3,500.",
+    "h1": 'Elektroninių parduotuvių <span class="acc">kūrimas</span>'})

@@ -15,3 +15,12 @@ T["pages"]["web"]["seo"] += [
     ('Kodulehe tegemise hind', 'Maandumisleht maksab alates €700, ettevõtte koduleht alates €1,700, e-pood alates €3,500 ja veebiplatvorm alates €4,500. Hinda mõjutavad lehtede arv, keeled, disain ja liidestused, näiteks maksed, broneerimine või raamatupidamine. Pärast lühikest vestlust saad kindla hinna. Enne otsust teeme tasuta disainikavandi, et näeksid, mille eest maksad.'),
     ('Kodulehe tegemine Tallinnas, Tartus ja üle Eesti', 'Meie stuudio on Tallinnas. Tartu, Pärnu, Narva ja teiste linnade ettevõtetega töötame kaugteel: videokõne, klikitav prototüüp, WhatsApp ja e-post. Koduleht valmib sama kiiresti ja sama hinnaga, ükskõik kus sinu ettevõte asub.'),
 ]
+
+# Search Console, December 2026: already shown for "sotsiaalmeedia haldamine" and "sotsiaalmeedia haldus"
+T["pages"]["smm"].update({"title": "Sotsiaalmeedia haldamine ettevõttele, hind kuus | BoostLab",
+    "desc": "Sotsiaalmeedia haldus ja haldamine ettevõttele: sisuplaan, postitused, reelsid, storyd, kommentaarid ja aruanne. Koos reklaamiga €1,399 kuus."})
+T["pages"]["smm"]["seo"] += [
+    ("Mida sotsiaalmeedia haldamine sisaldab?", "Sotsiaalmeedia haldamine tähendab, et me planeerime, loome ja avaldame sisu ning suhtleme sinu jälgijatega. Teeme kuu sisuplaani, tekstid, fotod, reelsid ja storyd, vastame kommentaaridele ja sõnumitele ning saadame kuu lõpus aruande. Sina kinnitad plaani enne avaldamist."),
+    ("Kui palju sotsiaalmeedia haldus maksab?", "Pakett Reklaam + SMM maksab €1,399 kuus: 12 postitust, storyd ja reelsid, suhtlus jälgijatega ning Google'i ja Meta reklaamide haldus. Oma spetsialisti pakett 20+ postitusega maksab €2,500 kuus. Reklaamieelarve maksad eraldi otse platvormile."),
+]
+T["pages"]["smm"]["faq"] += [("Kui palju maksab sotsiaalmeedia haldamine kuus?", "Alates €1,399 kuus koos 12 postituse, storyde, reelside ja reklaamide haldusega.")]
