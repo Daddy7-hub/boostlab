@@ -33,7 +33,7 @@ CDN = {
 def load(lang):
     """content/<lang>.py defines T; content/<lang>_pages.py (optional) extends it."""
     ns = {}
-    for name in (f"{lang}.py", f"{lang}_pages.py", f"{lang}_extra.py", f"{lang}_seo.py", f"{lang}_blog2.py", f"{lang}_blog3.py", f"{lang}_security.py", f"{lang}_keywords.py"):
+    for name in (f"{lang}.py", f"{lang}_pages.py", f"{lang}_extra.py", f"{lang}_seo.py", f"{lang}_blog2.py", f"{lang}_blog3.py", f"{lang}_security.py", f"{lang}_more.py", f"{lang}_keywords.py"):
         f = SRC / "content" / name
         if f.exists():
             exec(compile(f.read_text(encoding="utf-8"), str(f), "exec"), ns)
@@ -56,7 +56,8 @@ def url(T, key, absolute=False):
 ARR = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="arr"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 ARR_UP = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17L17 7M8 7h9v9"/></svg>'
 LOGO = '<a class="logo" href="{home}" aria-label="BoostLab"><span class="mk" aria-hidden="true">B</span>BoostLab</a>'
-SERVICE_KEYS = ["web", "crm", "platforms", "apps", "security", "ads", "smm", "leadgen"]
+SERVICE_KEYS = ["web", "crm", "platforms", "apps", "security", "seo", "ads", "smm", "leadgen", "support"]
+INDEXNOW = "933702b85ac163ff4a9801e03c2c7886"  # public IndexNow key (not a secret): proves to Bing that new page addresses come from this site
 NEW_SERVICE = "security"  # gets the "new" badge in service lists; "" = no badge
 
 
@@ -194,12 +195,13 @@ def footer(T):
     svc = "".join(f'<a href="{url(T, k)}">{escape(T["nav"][k])}{new_tag(T, k)}</a>' for k in SERVICE_KEYS if k in T.get("pages", {}))
     ind = "".join(f'<a href="{url(T, "niche:" + k)}">{escape(n["nav"])}</a>' for k, n in T.get("niches", {}).items())
     ind_col = f'<div class="ftr-col"><h4>{escape(u.get("f_industries", ""))}</h4>{ind}</div>' if ind else ""
+    about_a = f'<a href="{url(T, "about")}">{escape(u["about_nav"])}</a>' if "about" in T.get("pages", {}) else ""
     blog_a = f'<a href="{url(T, "blog")}">{escape(T["blog"]["crumb"])}</a>' if "blog" in T else ""
     return f"""<footer class="ftr"><div class="wrap">
 <div class="ftr-top">
 <div class="ftr-about">{LOGO.format(home=url(T, "home"))}<p>{escape(u['about'])}</p></div>
 <div class="ftr-col"><h4>{escape(u['f_services'])}</h4>{svc}</div>{ind_col}
-<div class="ftr-col"><h4>{escape(u['f_company'])}</h4><a href="{url(T, 'portfolio')}">{escape(u['work'])}</a><a href="{url(T, 'pricing')}">{escape(u['pricing'])}</a>{blog_a}<a href="#contact">{escape(u['contact'])}</a></div>
+<div class="ftr-col"><h4>{escape(u['f_company'])}</h4>{about_a}<a href="{url(T, 'portfolio')}">{escape(u['work'])}</a><a href="{url(T, 'pricing')}">{escape(u['pricing'])}</a>{blog_a}<a href="#contact">{escape(u['contact'])}</a></div>
 <div class="ftr-col"><h4>{escape(u['f_contact'])}</h4><a href="{wa(T)}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:{PHONE}">{PHONE_H}</a><a href="https://balticleads.ee/" rel="noopener">BalticLeads.ee</a></div>
 </div>
 <div class="ftr-bot"><span>&copy; {date.today().year} FANARI OÜ (BoostLab), Ehitajate tee 15-20, 12612 Tallinn, Estonia. {escape(u['rights'])}</span>
@@ -211,12 +213,17 @@ def footer(T):
 def org_schema(T):
     return {
         "@type": ["Organization", "ProfessionalService"], "@id": f"{SITE}/#org", "name": "BoostLab",
-        "legalName": "FANARI OÜ", "url": f"{SITE}/", "logo": f"{SITE}/apple-touch-icon.png", "image": f"{SITE}/assets/img/og-en.jpg",
+        "legalName": "FANARI OÜ", "identifier": {"@type": "PropertyValue", "propertyID": "Estonian Business Register", "value": "16648170"},
+        "description": T["pages"]["about"]["lead"], "url": f"{SITE}/", "logo": f"{SITE}/apple-touch-icon.png", "image": f"{SITE}/assets/img/og-en.jpg",
         "email": EMAIL, "telephone": PHONE, "priceRange": "€€",
         "address": {"@type": "PostalAddress", "streetAddress": "Ehitajate tee 15-20", "postalCode": "12612", "addressLocality": "Tallinn", "addressCountry": "EE"},
         "areaServed": ["EE", "LT", "LV", "FI", "EU", "Worldwide"],
         "knowsLanguage": LANGS,
-        "sameAs": ["https://balticleads.ee/"],
+        "sameAs": ["https://ariregister.rik.ee/est/company/16648170"],
+        "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": PHONE, "email": EMAIL, "availableLanguage": LANGS},
+        "hasOfferCatalog": {"@type": "OfferCatalog", "name": T["ui"]["services"], "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": T["nav"][k], "url": url(T, k, True)}}
+            for k in SERVICE_KEYS if k in T.get("pages", {})]},
     }
 
 
@@ -385,7 +392,7 @@ def crumbs_schema(T, key, label):
 
 # stock photos (CC0, no people/logos) per page key; missing files are simply skipped
 PAGE_IMG = {"hero": "lt-hero.webp", "web": "lt-web.webp", "crm": "lt-crm.webp", "platforms": "lt-platforms.webp",
-            "apps": "lt-apps.webp", "security": "lt-security.webp", "ads": "lt-ads.webp", "smm": "lt-smm.webp", "leadgen": "lt-leadgen.webp",
+            "apps": "lt-apps.webp", "security": "lt-security.webp", "ads": "lt-ads.webp", "smm": "lt-smm.webp", "leadgen": "lt-leadgen.webp", "seo": "lt-post5.webp", "support": "lt-post10.webp",
             "portfolio": "lt-portfolio.webp", "pricing": "lt-pricing.webp", "process": "lt-process.webp", "cta": "lt-contact.webp",
             "ecommerce": "lt-ecommerce.webp", "clinics": "lt-clinics.webp", "rental": "lt-rental.webp", "restaurants": "lt-restaurants.webp",
             "post:website-cost": "lt-post1.webp", "post:custom-crm-vs-saas": "lt-post2.webp", "post:booking-system": "lt-post3.webp",
@@ -517,8 +524,8 @@ def page_service(key):
 {mockup_block(T, "sec line-top") if key in MK_KEYS else ""}
 {partner_html(P)}
 {price_table_html(T, P)}
-{process_html(T, P.get("steps")) if key not in ("ads", "smm", "leadgen") else ""}
-{seo_html(P['seo'])}
+{process_html(T, P.get("steps")) if key not in ("ads", "smm", "leadgen", "seo", "support", "about") else ""}
+{seo_html(P['seo']) if P['seo'] else ''}
 {faq_html(T, P['faq'])}
 {posts_related(T, rel_posts)}
 {related_html(T, key)}"""
@@ -669,7 +676,7 @@ def page_post(k):
     return render
 
 
-PAGES = {"home": page_home, **{k: page_service(k) for k in SERVICE_KEYS},
+PAGES = {"home": page_home, **{k: page_service(k) for k in SERVICE_KEYS + ["about"]},
          "portfolio": page_portfolio, "pricing": page_pricing, "privacy": page_legal("privacy"), "terms": page_legal("terms"),
          "blog": page_blog}
 
@@ -688,7 +695,7 @@ def all_pages(ALL):
 def has_page(T, key):
     if key == "home":
         return True
-    if key in SERVICE_KEYS:
+    if key in SERVICE_KEYS or key == "about":
         return key in T.get("pages", {})
     if key.startswith("niche:"):
         return key[6:] in T.get("niches", {})
@@ -734,6 +741,24 @@ def sitemap(ALL, built):
             rows.append(f"<url><loc>{url(T, key, True)}</loc>{alts}{img}<lastmod>{today}</lastmod><priority>{pr}</priority></url>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(rows) + "\n</urlset>\n")
+
+
+def llms_txt(ALL):
+    """Plain-text company facts for AI assistants (https://llmstxt.org), built from the same content as the pages."""
+    E = ALL["en"]
+    A = E["pages"]["about"]
+    out = ["# BoostLab", "", "> " + A["lead"], "", "## Company facts", ""] + ["- " + x for x in A["deliver"]["points"]]
+    out += ["", "## Services, timelines and prices", ""] + [f"- {n}: {p}, {d}" for n, d, p in A["price_table"]["rows"]]
+    for T in ALL.values():
+        P = T["pages"]
+        out += ["", f"## Pages ({T['lang'].upper()})", ""]
+        out += [f"- [{P[k]['crumb']}]({url(T, k, True)}): {P[k]['desc']}" for k in ["about"] + SERVICE_KEYS if k in P]
+        out += [f"- [{n['crumb']}]({url(T, 'niche:' + k, True)}): {n['desc']}" for k, n in T.get("niches", {}).items()]
+        out.append(f"- [{T['pricing']['crumb']}]({url(T, 'pricing', True)}): {T['pricing']['desc']}")
+    out += ["", "## Questions and answers", ""]
+    for q, a in A["faq"] + E["pages"]["web"]["faq"] + E["pages"]["seo"]["faq"]:
+        out += [f"### {q}", "", a, ""]
+    return "\n".join(out)
 
 
 def og_image(T):
@@ -818,6 +843,8 @@ def build():
         if new.strip("/") in ALL:
             (DIST / old).write_text(redirect_html(new), encoding="utf-8")
     (DIST / "sitemap.xml").write_text(sitemap(ALL, built), encoding="utf-8")
+    (DIST / "llms.txt").write_text(llms_txt(ALL), encoding="utf-8")
+    (DIST / f"{INDEXNOW}.txt").write_text(INDEXNOW, encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     print(f"built {len(built)} pages for {list(ALL)} -> {DIST}")
 
