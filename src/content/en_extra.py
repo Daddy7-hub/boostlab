@@ -24,3 +24,6 @@ T["ui"].update({'mk_title': 'Free design mockup of your site or platform', 'mk_t
 
 # captions of the project screens (screenshots are always English)
 T["case_screens"] = {'rentme': ['Vehicle catalogue with filters', 'Listing page with dates and price', 'Smart search: describe the trip in words'], 'balticleads': ['Exact count and price before payment', 'Databases the client has bought', 'E-mail campaign and its status'], 'all': 'All screens'}
+
+# contact form
+T["ui"].update({'f_title': 'Send a request', 'f_name': 'Your name', 'f_contact': 'Email or phone', 'f_msg': 'What do you need?', 'f_ph': 'A website, online store, CRM, app... A link to your current site helps too.', 'f_send': 'Send request', 'f_busy': 'Sending...', 'f_ok': 'Thank you, your request is sent. We will reply within 24 hours.', 'f_err': 'The request was not sent. Please write to info@boostlab.lt or call +372 568 25854.', 'f_bad': 'Enter an email address or a phone number.', 'f_note': 'We use your details only to answer you.'})

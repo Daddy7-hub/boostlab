@@ -286,6 +286,24 @@ section{position:relative}
 .contacts{display:flex;flex-direction:column;gap:6px;margin-top:28px;font-size:19px;font-weight:600}
 .contacts a:hover{color:var(--teal)}
 
+/* lead form */
+.lf{display:grid;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-img);padding:clamp(20px,3vw,32px)}
+.lf[hidden],.no-js .lf{display:none}
+.lf label{display:grid;gap:6px;font-size:15px;font-weight:600;color:var(--ink)}
+.lf input,.lf textarea{width:100%;font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--paper);border:1.5px solid #8795A1;border-radius:var(--r-btn);padding:13px 14px}
+.lf textarea{resize:vertical;min-height:112px}
+.lf ::placeholder{color:var(--muted);opacity:1}
+.lf input:focus,.lf textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.lf .btn[disabled]{opacity:.65}
+.lf .lf-hp{position:absolute;left:-9999px}
+.lf-msg{color:#B3261E;font-size:15px}
+.lf-msg:empty{display:none}
+.lf-msg a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.lf-note{font-size:14px;color:var(--muted)}
+.lf-note a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.lf-ok{align-self:center;background:var(--paper);border:1.5px solid var(--teal);border-radius:var(--r-img);padding:clamp(24px,3vw,36px);font-size:19px;font-weight:600;color:var(--ink)}
+.lf-ok[hidden]{display:none}
+
 /* footer */
 .ftr{padding:56px 0 28px;font-size:15.5px;border-top:1px solid var(--line)}
 .ftr-top{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:32px}

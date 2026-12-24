@@ -5,6 +5,7 @@ Content lives in src/content/<lang>.py, page templates are functions below.
 """
 from urllib.parse import quote
 import json
+import os
 import re
 import shutil
 from datetime import date
@@ -20,7 +21,9 @@ PHONE, PHONE_H, EMAIL = "+37256825854", "+372 568 25854", "info@boostlab.lt"
 GA = ["G-5F8H438EKX", "AW-18015999232", "GT-TQDGLZ8J"]
 PIXEL = "137665235020353"
 # Google Ads conversion actions: paste labels from Ads > Goals > Conversions (format "AW-ID/label")
-ADS_CONV = {"email": "", "phone": "", "mockup": ""}
+ADS_CONV = {"form": "", "email": "", "phone": ""}
+# lead form delivery (FormSubmit emails it to us, no server); empty = contact block without the form
+FORM_URL = os.environ.get("BL_FORM_URL", "https://formsubmit.co/info@boostlab.lt")
 V = __import__("hashlib").sha1(b"".join(p.read_bytes() for p in sorted((ROOT / "assets").glob("*/*.*")) if p.suffix in (".css", ".js"))).hexdigest()[:10]
 
 CDN = {
@@ -138,6 +141,8 @@ def layout(T, ALL, key, body, meta, schema, stage=False):
 
 
 def mk_mail(T):
+    if FORM_URL:
+        return "#contact"
     return f"mailto:{EMAIL}?subject={quote(T['ui']['mk_subject'])}"
 
 
@@ -161,6 +166,22 @@ def mockup_block(T, cls="sec"):
 def cta_block(T):
     c = T["cta_block"]
     title = re.sub(r"<br\s*/?>", " ", c["title"])
+    if FORM_URL:
+        u = T["ui"]
+        return f"""<section class="cta" id="contact"><div class="wrap split">
+<div><h2>{title}</h2><p class="lead">{escape(c['lead'])}</p>
+<div class="contacts"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:{PHONE}">{PHONE_H}</a></div></div>
+<form class="lf" action="{FORM_URL}" method="post" aria-label="{escape(u['f_title'])}" data-busy="{escape(u['f_busy'])}" data-err="{escape(u['f_err'])}" data-bad="{escape(u['f_bad'])}" data-mockup="{escape(u['mk_subject'])}">
+<label>{escape(u['f_name'])}<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>{escape(u['f_contact'])}<input name="contact" maxlength="150" required></label>
+<label>{escape(u['f_msg'])}<textarea name="message" rows="4" maxlength="3000" placeholder="{escape(u['f_ph'])}"></textarea></label>
+<label class="lf-hp" aria-hidden="true">Website<input name="_honey" tabindex="-1" autocomplete="off"></label>
+<button class="btn btn-solid" type="submit">{escape(u['f_send'])}</button>
+<p class="lf-msg" role="alert"></p>
+<p class="lf-note">{escape(u['f_note'])} <a href="{url(T, 'privacy')}">{escape(u['privacy'])}</a></p>
+</form>
+<p class="lf-ok" role="status" tabindex="-1" hidden>{escape(u['f_ok'])}</p>
+</div></section>"""
     return f"""<section class="cta" id="contact"><div class="wrap split">
 <div><h2>{title}</h2><p class="lead">{escape(c['lead'])}</p>
 <div class="ctas"><a class="btn btn-solid" href="mailto:{EMAIL}?subject=BoostLab%20project">{escape(c['mail'])}</a><a class="btn btn-line" href="tel:{PHONE}">{escape(c['call'])}</a></div>

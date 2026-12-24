@@ -37,13 +37,53 @@
     ck.querySelector('.no').addEventListener('click', function () { setC('no'); ck.classList.remove('show'); });
   }
 
+  // a sent form is the lead; clicks on email/phone are only a weaker signal
+  function track(ev, m) {
+    if (!window.gtag) return;
+    gtag('event', ev, { method: m });
+    var lbl = (window.BL_ADS || {})[m];
+    if (lbl) gtag('event', 'conversion', { send_to: lbl });
+  }
   d.querySelectorAll('a[href^="mailto:"],a[href^="tel:"]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      if (!window.gtag) return;
-      var m = a.getAttribute('data-lead') || (a.href.split(':')[0] === 'tel' ? 'phone' : 'email');
-      gtag('event', 'generate_lead', { method: m });
-      var ads = window.BL_ADS || {}, lbl = ads[m] || (m === 'mockup' ? ads.email : '');
-      if (lbl) gtag('event', 'conversion', { send_to: lbl });
-    });
+    a.addEventListener('click', function () { track('contact_click', a.href.split(':')[0] === 'tel' ? 'phone' : 'email'); });
+  });
+
+  var form = d.querySelector('.lf');
+  if (!form) return;
+  var f = form.elements, btn = form.querySelector('button'), msg = form.querySelector('.lf-msg'), label = btn.textContent;
+  d.querySelectorAll('[data-lead="mockup"]').forEach(function (a) {
+    a.addEventListener('click', function () { if (!f.message.value) f.message.value = form.dataset.mockup + ': '; });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (btn.disabled) return;
+    var v = f.contact.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) && v.replace(/\D/g, '').length < 6) {
+      msg.textContent = form.dataset.bad; f.contact.focus(); return;
+    }
+    function done() { var ok = d.querySelector('.lf-ok'); form.hidden = true; ok.hidden = false; ok.focus(); }
+    if (f._honey.value) return done(); // honeypot: a bot filled the hidden field
+    btn.disabled = true; btn.textContent = form.dataset.busy; msg.textContent = '';
+    var q = new URLSearchParams(location.search), src = ['utm_source', 'utm_medium', 'utm_campaign'].map(function (k) { return q.get(k); }).filter(Boolean).join(' / ');
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 15000);
+    fetch(form.action.replace('.co/', '.co/ajax/'), {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: stop.signal,
+      body: JSON.stringify({
+        _subject: 'BoostLab: ' + f.name.value.trim(), _template: 'table', _replyto: v.indexOf('@') > 0 ? v : undefined,
+        name: f.name.value, contact: v, message: f.message.value || '-',
+        language: root.lang, page: location.pathname, source: src || (q.has('gclid') ? 'Google Ads' : d.referrer) || '-'
+      })
+    }).then(function (r) { return r.json(); }).then(function (r) {
+      if (String(r.success) !== 'true') throw r;
+      track('generate_lead', 'form'); if (window.fbq) fbq('track', 'Lead');
+      done();
+    }).catch(function () {
+      // not delivered: the address in the error text opens a ready email with the same request
+      var mail = 'info@boostlab.lt', p = form.dataset.err.split(mail), a = d.createElement('a');
+      a.textContent = mail;
+      a.href = 'mailto:' + mail + '?subject=BoostLab&body=' + encodeURIComponent(f.name.value + '\n' + v + '\n\n' + f.message.value);
+      msg.textContent = p[0]; msg.appendChild(a); msg.append(p.slice(1).join(mail));
+      btn.disabled = false; btn.textContent = label;
+    }).then(function () { clearTimeout(timer); });
   });
 })();
